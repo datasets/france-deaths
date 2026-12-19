@@ -1,7 +1,7 @@
 {
   "name": "france-deaths",
   "title": "Deaths in France by Month since 1946",
-  "description": "Deaths in France reached a post-war high in 2022, when 675,000 people died, more than in the Covid year of 2020; in metropolitan France they have risen from about 500,000 a year around 1960 to over 630,000. Infant deaths fell from 60,700 in 1946 to 2,300 in 2025. Deaths by month since 1946 for metropolitan France, and from 1994 for the whole country, from INSEE's civil registration records.",
+  "description": "Deaths in France reached a post-war high in 2022, when 675,000 people died, more than in the Covid year of 2020; in metropolitan France they have risen from about 500,000 a year around 1960 to about 630,000. Infant deaths fell from 60,700 in 1946 to 2,300 in 2025. Deaths by month since 1946 for metropolitan France, and from 1994 for the whole country, from INSEE's civil registration records.",
   "licenses": [
     {
       "name": "CC-BY-4.0",
@@ -15,8 +15,8 @@
       "path": "https://www.insee.fr/fr/statistiques/fichier/9053719/T79MDEC.csv"
     },
     {
-      "title": "INSEE legal notice and reuse terms",
-      "path": "https://www.insee.fr/fr/information/2381863"
+      "title": "INSEE, reuse terms (Licence Ouverte 2.0)",
+      "path": "https://www.insee.fr/fr/information/2008466"
     }
   ],
   "upkeep": {
@@ -48,7 +48,7 @@
           {
             "name": "deaths_france",
             "type": "integer",
-            "description": "Deaths in the whole of France including the overseas departments; blank where INSEE gives none."
+            "description": "Deaths in the whole of France including the overseas departments (Mayotte from 2014); blank where INSEE gives none."
           },
           {
             "name": "infant_deaths_metropolitan",
@@ -87,7 +87,7 @@
           {
             "name": "deaths_france",
             "type": "integer",
-            "description": "Deaths in the whole of France including the overseas departments; blank where INSEE gives none."
+            "description": "Deaths in the whole of France including the overseas departments (Mayotte from 2014); blank where INSEE gives none."
           },
           {
             "name": "infant_deaths_metropolitan",
