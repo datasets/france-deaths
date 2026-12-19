@@ -1,0 +1,176 @@
+{
+  "name": "france-deaths",
+  "title": "Deaths in France by Month since 1946",
+  "description": "Deaths in France reached a post-war high in 2022, when 675,000 people died, more than in the Covid year of 2020; in metropolitan France they have risen from about 500,000 a year around 1960 to over 630,000. Infant deaths fell from 60,700 in 1946 to 2,300 in 2025. Deaths by month since 1946 for metropolitan France, and from 1994 for the whole country, from INSEE's civil registration records.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+      "title": "Licence Ouverte / Open Licence 2.0 (Etalab), INSEE reuse terms; compatible with CC BY 4.0"
+    }
+  ],
+  "sources": [
+    {
+      "title": "INSEE, état civil: monthly deaths in France since 1946 (T79MDEC)",
+      "path": "https://www.insee.fr/fr/statistiques/fichier/9053719/T79MDEC.csv"
+    },
+    {
+      "title": "INSEE legal notice and reuse terms",
+      "path": "https://www.insee.fr/fr/information/2381863"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "deaths-monthly",
+      "path": "data/deaths-monthly.csv",
+      "title": "Deaths in France by month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month, YYYY-MM."
+          },
+          {
+            "name": "deaths_metropolitan",
+            "type": "integer",
+            "description": "Deaths registered in metropolitan France."
+          },
+          {
+            "name": "deaths_france",
+            "type": "integer",
+            "description": "Deaths in the whole of France including the overseas departments; blank where INSEE gives none."
+          },
+          {
+            "name": "infant_deaths_metropolitan",
+            "type": "integer",
+            "description": "Deaths of children under one year, metropolitan France."
+          },
+          {
+            "name": "infant_deaths_france",
+            "type": "integer",
+            "description": "Deaths of children under one year, whole of France; blank where INSEE gives none."
+          }
+        ]
+      }
+    },
+    {
+      "name": "deaths-annual",
+      "path": "data/deaths-annual.csv",
+      "title": "Deaths in France by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "deaths_metropolitan",
+            "type": "integer",
+            "description": "Deaths registered in metropolitan France."
+          },
+          {
+            "name": "deaths_france",
+            "type": "integer",
+            "description": "Deaths in the whole of France including the overseas departments; blank where INSEE gives none."
+          },
+          {
+            "name": "infant_deaths_metropolitan",
+            "type": "integer",
+            "description": "Deaths of children under one year, metropolitan France."
+          },
+          {
+            "name": "infant_deaths_france",
+            "type": "integer",
+            "description": "Deaths of children under one year, whole of France; blank where INSEE gives none."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "annual",
+      "title": "Deaths in France reached a post-war high in 2022",
+      "description": "Deaths per year in metropolitan France, 1946-2025 (INSEE, civil registration).",
+      "resources": [
+        "deaths-annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.deaths_metropolitan) / 1000",
+            "as": "k"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1945,
+                2026
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 9
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Deaths per year, metropolitan France (thousands)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "deaths_metropolitan",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Deaths"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
